@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Document Vault — Register</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-header">
+      <div class="logo-icon">DV</div>
+      <h1>Create Account</h1>
+      <p>Join Document Vault to keep your documents safe</p>
+    </div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input class="input" type="text" id="name" placeholder="Enter your full name" required />
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input class="input" type="text" id="username" placeholder="Choose a username" required minlength="3" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="input" type="email" id="email" placeholder="Enter your email" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input class="input" type="password" id="password" placeholder="Create a password (min 6 chars)" required minlength="6" />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input class="input" type="password" id="confirmPassword" placeholder="Re-enter password" required minlength="6" />
+      </div>
+      <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="index.html">Login</a>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

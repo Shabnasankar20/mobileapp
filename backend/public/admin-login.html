@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Document Vault — Admin Login</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-header">
+      <div class="logo-icon">DV</div>
+      <h1>Admin Panel</h1>
+      <p>Sign in with your administrator credentials</p>
+    </div>
+
+    <form id="admin-login-form">
+      <div class="form-group">
+        <label>Admin Username</label>
+        <input class="input" type="text" id="admin-username" placeholder="Enter admin username" required />
+      </div>
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input class="input" type="password" id="admin-password" placeholder="Enter admin password" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Login as Admin</button>
+    </form>
+
+    <div class="divider-text">Default: admin / Admin@123</div>
+
+    <div class="auth-footer">
+      <a href="index.html">Back to User Login</a>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('admin-username').value.trim();
+      const password = document.getElementById('admin-password').value;
+      showLoading();
+      try {
+        const data = await api('/api/admin/login', { method: 'POST', body: { username, password } });
+        showToast(data.message || 'Login successful', 'success');
+        setTimeout(() => (window.location.href = 'admin-dashboard.html'), 500);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        hideLoading();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules/
+npm-debug.log
+uploads/*
+!uploads/.gitkeep
+database/*.db
+database/*.db-journal
+database/sessions/*
+!database/.gitkeep
+.env
+.DS_Store
+Thumbs.db
+*.log

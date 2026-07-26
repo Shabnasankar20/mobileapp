@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>Document Vault — Admin Dashboard</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="admin-shell">
+  <div class="admin-topbar">
+    <div class="brand">
+      <div class="logo-icon">DV</div>
+      <h1 style="font-size:20px;margin:0;">Admin Dashboard</h1>
+    </div>
+    <div class="flex gap-8">
+      <button class="icon-btn" id="admin-theme-toggle">🌙</button>
+      <button class="btn btn-danger btn-sm" id="admin-logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+    <div class="stat-card">
+      <div class="stat-value" id="admin-total-users">0</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="admin-total-docs">0</div>
+      <div class="stat-label">Total Documents</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="admin-total-storage">0 KB</div>
+      <div class="stat-label">Storage Used</div>
+    </div>
+  </div>
+
+  <div class="admin-tabs">
+    <button class="chip active" data-admin-tab="stats">Statistics</button>
+    <button class="chip" data-admin-tab="users">User Management</button>
+    <button class="chip" data-admin-tab="documents">Document Management</button>
+  </div>
+
+  <div id="admin-view-stats">
+    <div class="card">
+      <div class="section-heading"><h2>Documents by Category</h2></div>
+      <div id="admin-category-breakdown"></div>
+    </div>
+  </div>
+
+  <div id="admin-view-users" class="hidden">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Username</th><th>Email</th><th>Documents</th><th>Joined</th><th>Action</th></tr>
+        </thead>
+        <tbody id="admin-users-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="admin-view-documents" class="hidden">
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Owner</th><th>Category</th><th>Size</th><th>Uploaded</th><th>Action</th></tr>
+        </thead>
+        <tbody id="admin-documents-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay center-align" id="admin-delete-user-modal">
+  <div class="modal-sheet center">
+    <div class="modal-title">Remove User?</div>
+    <p class="text-muted">This will delete the user account and all of their documents permanently.</p>
+    <input type="hidden" id="admin-delete-user-id" />
+    <button class="btn btn-danger" id="admin-confirm-delete-user">Delete User</button>
+    <button type="button" class="btn btn-ghost mt-8" data-close-modal="admin-delete-user-modal">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-overlay center-align" id="admin-delete-doc-modal">
+  <div class="modal-sheet center">
+    <div class="modal-title">Delete Document?</div>
+    <p class="text-muted">This will permanently remove the document from the vault.</p>
+    <input type="hidden" id="admin-delete-doc-id" />
+    <button class="btn btn-danger" id="admin-confirm-delete-doc">Delete Document</button>
+    <button type="button" class="btn btn-ghost mt-8" data-close-modal="admin-delete-doc-modal">Cancel</button>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
